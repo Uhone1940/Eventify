@@ -313,7 +313,7 @@ class AuthTestSuite:
                     return True
                 else:
                     error_text = await response.text()
-                    self.log_result(test_name, False, f"Expected 400, got {response.status}: {error_text}")
+                    self.log_result(test_name, False, f"Expected 422, got {response.status}: {error_text}")
                     return False
                     
         except Exception as e:
