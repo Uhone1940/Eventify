@@ -1,10 +1,10 @@
 from fastapi import HTTPException, status, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from typing import Optional
-from ..utils.jwt import verify_token, get_user_id_from_token
-from ..models.user import UserResponse
+from utils.jwt import verify_token, get_user_id_from_token
+from models.user import UserResponse
 from motor.motor_asyncio import AsyncIOMotorDatabase
-from ..database import get_database
+from database import get_database
 
 security = HTTPBearer(auto_error=False)
 
