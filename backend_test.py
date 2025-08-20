@@ -308,7 +308,7 @@ class AuthTestSuite:
                 headers={"Content-Type": "application/json"}
             ) as response:
                 
-                if response.status == 400:
+                if response.status == 422:  # FastAPI returns 422 for validation errors
                     self.log_result(test_name, True, "Correctly rejected weak password")
                     return True
                 else:
