@@ -38,7 +38,7 @@ async def register_user(
         # Hash password and create user
         password_hash = hash_password(user_data.password)
         
-        from ..models.user import User
+        from models.user import User
         new_user = User(
             name=user_data.name,
             email=user_data.email,
