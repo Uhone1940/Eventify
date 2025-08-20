@@ -1,11 +1,11 @@
 from fastapi import APIRouter, HTTPException, status, Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from datetime import datetime
-from ..database import get_database
-from ..models.user import UserCreate, UserLogin, UserResponse, LoginResponse, ForgotPasswordRequest, ApiResponse
-from ..utils.password import hash_password, verify_password, is_strong_password
-from ..utils.jwt import create_access_token
-from ..middleware.auth import get_current_user
+from database import get_database
+from models.user import UserCreate, UserLogin, UserResponse, LoginResponse, ForgotPasswordRequest, ApiResponse
+from utils.password import hash_password, verify_password, is_strong_password
+from utils.jwt import create_access_token
+from middleware.auth import get_current_user
 import logging
 
 logger = logging.getLogger(__name__)
