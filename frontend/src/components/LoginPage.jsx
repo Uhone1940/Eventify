@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/
 import { Checkbox } from './ui/checkbox';
 import { useToast } from '../hooks/use-toast';
 import { Eye, EyeOff, Leaf, Calendar, Users, MapPin } from 'lucide-react';
-import { mockLogin } from '../services/mock';
+import { authService } from '../services/auth';
 
 const LoginPage = () => {
   const [formData, setFormData] = useState({
@@ -48,28 +48,25 @@ const LoginPage = () => {
     setIsLoading(true);
     
     try {
-      // Using mock login service
-      const result = await mockLogin(formData.email, formData.password);
+      const result = await authService.login(formData.email, formData.password);
       
-      setTimeout(() => {
-        setIsLoading(false);
-        if (result.success) {
-          toast({
-            title: "Welcome to Eventify!",
-            description: "Login successful. Redirecting...",
-          });
-          // Mock redirect after successful login
-          setTimeout(() => {
-            console.log('Redirecting to dashboard...');
-          }, 1500);
-        } else {
-          toast({
-            title: "Login Failed",
-            description: result.message,
-            variant: "destructive",
-          });
-        }
-      }, 1500); // Simulate network delay
+      setIsLoading(false);
+      if (result.success) {
+        toast({
+          title: "Welcome to Eventify!",
+          description: "Login successful. Redirecting...",
+        });
+        // Redirect to dashboard after successful login
+        setTimeout(() => {
+          console.log('Redirecting to dashboard...', result.user);
+        }, 1500);
+      } else {
+        toast({
+          title: "Login Failed",
+          description: result.message,
+          variant: "destructive",
+        });
+      }
       
     } catch (error) {
       setIsLoading(false);
@@ -84,14 +81,31 @@ const LoginPage = () => {
   const handleForgotPassword = async (email) => {
     setIsLoading(true);
     
-    setTimeout(() => {
+    try {
+      const result = await authService.forgotPassword(email);
       setIsLoading(false);
       setShowForgotPassword(false);
+      
+      if (result.success) {
+        toast({
+          title: "Reset Link Sent!",
+          description: result.message,
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: result.message,
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      setIsLoading(false);
       toast({
-        title: "Reset Link Sent!",
-        description: "Check your email for password reset instructions.",
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
       });
-    }, 1000);
+    }
   };
 
   if (showForgotPassword) {
@@ -223,6 +237,7 @@ const LoginPage = () => {
               <p className="text-sm text-green-800 mb-2 font-medium">Demo Credentials:</p>
               <p className="text-xs text-green-600">Email: demo@eventify.com</p>
               <p className="text-xs text-green-600">Password: demo123</p>
+              <p className="text-xs text-green-500 mt-1">Note: You'll need to register first with these credentials!</p>
             </div>
 
             {/* Sign Up Link */}
